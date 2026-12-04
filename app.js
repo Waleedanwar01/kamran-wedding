@@ -1,23 +1,4 @@
 (function () {
-  // 1. Progressive scroll reveal for event cards
-  const cards = document.querySelectorAll(".event-card");
-  if ("IntersectionObserver" in window && cards.length > 1) {
-    cards.forEach((card) => card.classList.add("event-card--reveal"));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    cards.forEach((card) => observer.observe(card));
-  }
-
-  // 2. Luxury falling wedding celebrations canvas (petals, gold-foil flakes & sparkles)
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (prefersReducedMotion) return;
@@ -69,23 +50,22 @@
       color,
       x: Math.random() * width,
       y: spawnAbove ? -20 - Math.random() * height * 0.45 : Math.random() * height,
-      size: kind === "sparkle" ? 2.2 + Math.random() * 2.4 : 5 + Math.random() * 6,
-      vy: kind === "sparkle" ? 0.45 + Math.random() * 0.65 : 0.75 + Math.random() * 1.15,
-      vx: (Math.random() - 0.5) * 0.45,
-      swayAmp: 0.4 + Math.random() * 0.9,
+      size: kind === "sparkle" ? 2 + Math.random() * 2.2 : 4.5 + Math.random() * 5.5,
+      vy: kind === "sparkle" ? 0.45 + Math.random() * 0.6 : 0.7 + Math.random() * 1.1,
+      vx: (Math.random() - 0.5) * 0.4,
+      swayAmp: 0.35 + Math.random() * 0.85,
       swayFreq: 0.012 + Math.random() * 0.018,
       phase: Math.random() * Math.PI * 2,
       rot: Math.random() * Math.PI * 2,
       rotSpeed: (Math.random() - 0.5) * 0.04,
       flipSpeed: 0.025 + Math.random() * 0.035,
-      alpha: kind === "sparkle" ? 0.45 + Math.random() * 0.4 : 0.48 + Math.random() * 0.34,
+      alpha: kind === "sparkle" ? 0.4 + Math.random() * 0.35 : 0.42 + Math.random() * 0.32,
     };
   }
 
-  const count = width < 600 ? 28 : 44;
+  const count = width < 600 ? 24 : 40;
   const particles = [];
   for (let i = 0; i < count; i++) {
-    // Start most particles dropping from the top for an instant welcome shower
     particles.push(createParticle(i < count * 0.75));
   }
 
@@ -113,7 +93,11 @@
     ctx.globalAlpha = p.alpha * (0.65 + 0.35 * Math.abs(scaleX));
     ctx.fillStyle = p.color;
     ctx.beginPath();
-    ctx.roundRect(-p.size * 0.55, -p.size * 0.32, p.size * 1.1, p.size * 0.64, 1.5);
+    if (ctx.roundRect) {
+      ctx.roundRect(-p.size * 0.55, -p.size * 0.32, p.size * 1.1, p.size * 0.64, 1.5);
+    } else {
+      ctx.rect(-p.size * 0.55, -p.size * 0.32, p.size * 1.1, p.size * 0.64);
+    }
     ctx.fill();
     ctx.restore();
   }
@@ -134,8 +118,6 @@
     ctx.fill();
     ctx.restore();
   }
-
-  let rafId = null;
 
   function tick() {
     if (!document.hidden) {
@@ -160,8 +142,8 @@
         else drawSparkle(p);
       }
     }
-    rafId = window.requestAnimationFrame(tick);
+    window.requestAnimationFrame(tick);
   }
 
-  rafId = window.requestAnimationFrame(tick);
+  window.requestAnimationFrame(tick);
 })();
