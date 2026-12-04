@@ -30,16 +30,6 @@
     <header class="hero">
       <div class="hero__shimmer-bar" aria-hidden="true"></div>
 
-      <svg class="hero__corner hero__corner--tl" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-        <path d="M4 50V18C4 10.3 10.3 4 18 4h32" />
-        <path d="M10 38V20c0-5.5 4.5-10 10-10h18" stroke-opacity="0.65" />
-        <circle cx="17" cy="17" r="2.2" fill="currentColor" />
-      </svg>
-      <svg class="hero__corner hero__corner--tr" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-        <path d="M4 50V18C4 10.3 10.3 4 18 4h32" />
-        <path d="M10 38V20c0-5.5 4.5-10 10-10h18" stroke-opacity="0.65" />
-        <circle cx="17" cy="17" r="2.2" fill="currentColor" />
-      </svg>
       <svg class="hero__corner hero__corner--bl" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
         <path d="M4 50V18C4 10.3 10.3 4 18 4h32" />
         <path d="M10 38V20c0-5.5 4.5-10 10-10h18" stroke-opacity="0.65" />
@@ -51,42 +41,24 @@
         <circle cx="17" cy="17" r="2.2" fill="currentColor" />
       </svg>
 
+      <div class="hero__art-wrap">
+        <img
+          class="hero__art"
+          src="assets/hero-art.webp"
+          alt="Royal Mughal scalloped palace archway with ivory roses, champagne gold leaves, and glowing chandeliers"
+          width="1200"
+          height="675"
+          loading="eager"
+        />
+        <div class="hero__art-fade" aria-hidden="true"></div>
+      </div>
+
       <div class="hero__content">
-        <svg class="hero__canopy" viewBox="0 0 520 124" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="goldGrad" x1="0" y1="0" x2="520" y2="124" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#87611e" />
-              <stop offset="35%" stop-color="#dfb965" />
-              <stop offset="65%" stop-color="#b48836" />
-              <stop offset="100%" stop-color="#f0d790" />
-            </linearGradient>
-            <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#f7dc88" stop-opacity="0.65" />
-              <stop offset="100%" stop-color="#f7dc88" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-          <path
-            d="M36 114 C84 114 112 90 138 69 C164 48 188 46 214 31 C234 20 246 12 260 6 C274 12 286 20 306 31 C332 46 356 48 382 69 C408 90 436 114 484 114"
-            stroke="url(#goldGrad)"
-            stroke-width="2"
-            stroke-linecap="round"
-          />
-          <path
-            d="M68 114 C110 108 134 88 158 70 C180 54 202 52 224 40 C240 31 251 24 260 19 C269 24 280 31 296 40 C318 52 340 54 362 70 C386 88 410 108 452 114"
-            stroke="url(#goldGrad)"
-            stroke-width="1.15"
-            stroke-opacity="0.72"
-            stroke-linecap="round"
-          />
-          <circle cx="170" cy="94" r="18" fill="url(#lanternGlow)" />
-          <line x1="170" y1="62" x2="170" y2="82" stroke="url(#goldGrad)" stroke-width="1" />
-          <path d="M165 82 h10 l2.5 11 l-7.5 6 l-7.5 -6 z" stroke="url(#goldGrad)" stroke-width="1.1" fill="#f7e29c" fill-opacity="0.45" />
-          <circle cx="350" cy="94" r="18" fill="url(#lanternGlow)" />
-          <line x1="350" y1="62" x2="350" y2="82" stroke="url(#goldGrad)" stroke-width="1" />
-          <path d="M345 82 h10 l2.5 11 l-7.5 6 l-7.5 -6 z" stroke="url(#goldGrad)" stroke-width="1.1" fill="#f7e29c" fill-opacity="0.45" />
-          <polygon points="260,30 264,41 275,45 264,49 260,60 256,49 245,45 256,41" stroke="url(#goldGrad)" stroke-width="1.2" fill="#f5df9d" fill-opacity="0.42" />
-          <path d="M110 100 C94 91 90 78 100 69 C112 75 115 86 110 100 Z" stroke="#1c4738" stroke-width="1" fill="#1c4738" fill-opacity="0.15" />
-          <path d="M410 100 C426 91 430 78 420 69 C408 75 405 86 410 100 Z" stroke="#1c4738" stroke-width="1" fill="#1c4738" fill-opacity="0.15" />
+        <svg class="hero__watermark" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.9" aria-hidden="true">
+          <circle cx="100" cy="100" r="88" stroke-dasharray="4 4" />
+          <circle cx="100" cy="100" r="68" />
+          <polygon points="100,12 124,76 188,100 124,124 100,188 76,124 12,100 76,76" />
+          <circle cx="100" cy="100" r="22" />
         </svg>
 
         <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
